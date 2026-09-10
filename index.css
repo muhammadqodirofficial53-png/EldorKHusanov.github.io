@@ -173,10 +173,29 @@ nav.scrolled {
     }
 
 }
+@media (max-width: 640px) {
+    #chatbot-window {
+        width: calc(100vw - 48px);
+        right: 0;
+    }
+}
 @media (max-width: 380px) {
     #telegram {
         width: 112%;
     }
+}
+.chatbot-messages::-webkit-scrollbar {
+    width: 6px;
+}
+.chatbot-messages::-webkit-scrollbar-track {
+    background: transparent;
+}
+.chatbot-messages::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+.chatbot-messages::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
 }
 @media (min-width: 641px) {
     .nav-menu {

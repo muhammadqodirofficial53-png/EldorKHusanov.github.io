@@ -300,3 +300,72 @@ window.addEventListener('scroll', () => {
     }
 });
 window.addEventListener("resize", initializeMenu);
+
+// Chatbot Logic
+const chatbotToggle = document.getElementById("chatbot-toggle");
+const chatbotWindow = document.getElementById("chatbot-window");
+const chatbotClose = document.getElementById("chatbot-close");
+const chatbotInput = document.getElementById("chatbot-input-field");
+const chatbotSend = document.getElementById("chatbot-send");
+const chatbotMessages = document.getElementById("chatbot-messages");
+
+function toggleChatbot() {
+    chatbotWindow.classList.toggle("hidden");
+    chatbotWindow.classList.toggle("flex");
+}
+
+chatbotToggle.addEventListener("click", toggleChatbot);
+chatbotClose.addEventListener("click", toggleChatbot);
+
+function addMessage(text, isUser = false) {
+    const messageDiv = document.createElement("div");
+    messageDiv.classList.add("p-2", "rounded-lg", "max-w-[80%]", "text-sm", "mb-2");
+
+    if (isUser) {
+        messageDiv.classList.add("bg-blue-600", "text-white", "self-end");
+    } else {
+        messageDiv.classList.add("bg-blue-100", "text-gray-800", "self-start");
+    }
+
+    messageDiv.textContent = text;
+    chatbotMessages.appendChild(messageDiv);
+    chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+}
+
+function getBotResponse(userMessage) {
+    const lowerMessage = userMessage.toLowerCase();
+
+    if (lowerMessage.includes("salom")) {
+        return "Salom! Sizga qanday yordam bera olaman?";
+    } else if (lowerMessage.includes("kim") || lowerMessage.includes("eldor")) {
+        return "Eldor Husanov - Fido Biznes kompaniyasida 5 yildan ortiq tajribaga ega veb-dasturchi.";
+    } else if (lowerMessage.includes("bog'lanish") || lowerMessage.includes("aloqa")) {
+        return "Eldor bilan Telegram orqali @eldor_dev profilida yoki Instagramda @eldor.soft.dev orqali bog'lanishingiz mumkin.";
+    } else if (lowerMessage.includes("tajriba") || lowerMessage.includes("texnologiya")) {
+        return "U frontendda HTML, CSS, JavaScript, React va backendda Java, JSP, Oracle va MySQL bilan ishlaydi.";
+    } else {
+        return "Kechirasiz, men bu savolga javob bera olmayman. Savolingizni aniqroq bering yoki Telegram orqali bog'laning.";
+    }
+}
+
+function handleSendMessage() {
+    const message = chatbotInput.value.trim();
+    if (message === "") return;
+
+    addMessage(message, true);
+    chatbotInput.value = "";
+
+    // Simulate bot thinking
+    setTimeout(() => {
+        const response = getBotResponse(message);
+        addMessage(response, false);
+    }, 500);
+}
+
+chatbotSend.addEventListener("click", handleSendMessage);
+
+chatbotInput.addEventListener("keypress", (e) => {
+    if (e.key === "Enter") {
+        handleSendMessage();
+    }
+});

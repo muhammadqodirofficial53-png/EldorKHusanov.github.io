@@ -111,6 +111,29 @@
         <p class="text-center text-sm text-gray-500 mt-6">Muallif: Eldor Husanov</p>
     </div>
 </main>
+
+<!-- Chatbot -->
+<div id="chatbot-container" class="fixed bottom-6 right-6 z-50">
+    <button id="chatbot-toggle" class="chatbot-button shadow-lg w-14 h-14 bg-blue-600 text-white rounded-full flex items-center justify-center hover:bg-blue-700 transition-transform transform hover:scale-105" aria-label="Open Chat">
+        <i class="fa fa-comments" style="font-size:24px;"></i>
+    </button>
+    <div id="chatbot-window" class="chatbot-window hidden shadow-2xl flex-col bg-white rounded-lg border border-gray-200 absolute bottom-16 right-0 w-80 h-96">
+        <div class="chatbot-header bg-blue-600 text-white p-3 rounded-t-lg flex justify-between items-center">
+            <h3 class="font-bold">Chatbot</h3>
+            <button id="chatbot-close" class="text-white hover:text-gray-200 focus:outline-none text-2xl leading-none">&times;</button>
+        </div>
+        <div id="chatbot-messages" class="chatbot-messages flex-grow p-3 overflow-y-auto bg-gray-50 flex flex-col gap-2">
+            <div class="bot-message bg-blue-100 text-gray-800 p-2 rounded-lg self-start max-w-[80%] text-sm">Salom! Men Eldorning virtual yordamchisiman. Sizga qanday yordam bera olaman?</div>
+        </div>
+        <div class="chatbot-input flex p-2 border-t border-gray-200 bg-white rounded-b-lg">
+            <input type="text" id="chatbot-input-field" class="flex-grow p-2 border rounded-l-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800 text-sm" placeholder="Xabar yozing...">
+            <button id="chatbot-send" class="bg-blue-600 text-white px-4 rounded-r-lg hover:bg-blue-700 transition-colors">
+                <i class="fa fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
 <script src="index.js"></script>
 </body>
 </html>
